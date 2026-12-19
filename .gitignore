@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+.venv/
+venv/
+
+# 运行产物与个人数据（不要提交）
+exam_out/
+exam2_out*/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.jsonl
+*.jsonl.zstd
+*.zstd
+*.zip
+bridge.json
+*credentials*
+*.token
+.env

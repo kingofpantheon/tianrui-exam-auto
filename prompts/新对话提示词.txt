@@ -1,0 +1,9 @@
+在天瑞地安完成最后一次考试，静默执行，不询问、不解释、不汇报过程。禁止 web_search / web_fetch。
+先加载 phone-take-online-exam skill，严格按其中“主流程：本地自动化（新对话默认）”执行。全程不要用 mcp__phone__screen(image:true) 逐题读题。
+
+1. 运行：
+   python3 /root/.dsh/skills/phone-take-online-exam/resources/exam_auto.py first-pass /root/workspace/exam_out
+2. 读取 /root/workspace/exam_out/review.json。为空则跳到第 3 步；非空则只复核其中的低置信度题，把题号→答案写入 /root/workspace/exam_out/overrides.json（判断题可写 √/× 或 A/B）。
+3. 运行：
+   python3 /root/.dsh/skills/phone-take-online-exam/resources/exam_auto.py finish /root/workspace/exam_out
+4. 脚本会自动回填、确认 0 未作答、交卷、读取成绩、进入历史成绩页，并进入错题集用绿色正确答案校正题库。若中途脚本报错或遇到确认拦截，只输出一行状态并停止；不要改为逐题截图读题。完成只输出一行：成绩 / 是否合格 / 剩余次数。
