@@ -86,6 +86,8 @@ install_armor() {
   touch "$AGENTS"
   if grep -qF "$ARMOR_BEGIN" "$AGENTS" 2>/dev/null; then
     log "破甲段已存在，跳过（升级不重复追加）"
+  elif [ ! -f "$ROOT/prompts/破甲词.md" ]; then
+    log "警告: 缺少 prompts/破甲词.md，跳过破甲写入（其余照常完成）"
   else
     {
       printf '%s\n' "$ARMOR_BEGIN"

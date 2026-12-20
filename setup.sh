@@ -41,18 +41,33 @@ EOF
   fi
   echo "使用安装包: $zp"
 
-  local tmp root
+  local tmp
   tmp="$(mktemp -d)"
-  if command -v unzip >/dev/null 2>&1; then
-    unzip -o -q "$zp" -d "$tmp"
-  elif command -v python3 >/dev/null 2>&1; then
-    python3 -m zipfile -e "$zp" "$tmp"
+
+  # 解压优先用 python3：始终按 UTF-8 处理中文文件名，避免 unzip 把 题库.json/破甲词.md 解成乱码。
+  if command -v python3 >/dev/null 2>&1 && python3 -c 'import zipfile' >/dev/null 2>&1; then
+    python3 -m zipfile -e "$zp" "$tmp" || { echo "python3 解压失败"; exit 1; }
+  elif command -v unzip >/dev/null 2>&1; then
+    echo "（未检测到 python3，改用 unzip）"
+    unzip -o -q "$zp" -d "$tmp" || { echo "解压失败"; exit 1; }
   else
-    echo "既没有 unzip 也没有 python3，无法解压。请安装其一后重跑。"; exit 1
+    echo "既没有可用的 python3 也没有 unzip，无法解压。"; exit 1
   fi
 
+  local root
   root="$(dirname "$(find "$tmp" -maxdepth 3 -name install.sh -print -quit)")"
-  [ -n "$root" ] || { echo "安装包里没找到 install.sh"; exit 1; }
+  [ -n "$root" ] && [ -f "$root/install.sh" ] || { echo "安装包里没找到 install.sh"; exit 1; }
+
+  # 中文文件名完整性自检：防止某些 unzip 把中文名解坏
+  local bad=0 f
+  for f in "prompts/破甲词.md" "skill/phone-take-online-exam/resources/题库.json" "install.sh"; do
+    [ -f "$root/$f" ] || { echo "解压后缺少文件（可能中文名被解坏）：$f"; bad=1; }
+  done
+  if [ "$bad" = "1" ]; then
+    echo "解压结果不完整，已停止。请确认手机上有 python3（本工具依赖它），再重跑：bash setup.sh"
+    exit 1
+  fi
+
   echo "解压到: $root"
   bash "$root/install.sh"
   echo "（安装包临时目录：$tmp 可随时删除）"

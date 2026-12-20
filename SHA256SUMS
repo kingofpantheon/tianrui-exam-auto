@@ -1,7 +1,7 @@
 4a1300fb8a121ad5c2adc628cd2b4f6ad9256df3fbd40cb58361ec767600b8fd  ./.gitattributes
 37c74821f8b0c297a5831423262dc624c56bbe7f72eea60cdf1c091142e5a546  ./.github/workflows/ci.yml
 f1d8ac4c05dfbc4e84d975c5be9d6146a2209dd7bf1e19b9620f933245fd4d68  ./.gitignore
-892ad8f34fd35b1875a0d6844009cbd69c4c4e9b97e97e5e0079389cdd97fe0c  ./CHANGELOG.md
+890e458fd58440d7b69cb1395e16c5e06cc513a129cf6dacbc0b4d5e643761af  ./CHANGELOG.md
 0be9ee05b39ef3dd2744a937137f25f254ae4f899cb7ad10e89eb0eba44a4660  ./CONTRIBUTING.md
 4eb6816c852b479d340df4e67f16c7facc4afc9fcd330f39ab66a01d1e0e4fd4  ./LICENSE
 5f196ff13bc73479daf9b352bf46d90132f9653e8c4833ca505603a922b182fa  ./README.md
@@ -9,7 +9,7 @@ da7b2513bc78165c1c07b9f01706cdd6ff9ced72973703fc8e6be1d54411a0ca  ./SECURITY.md
 5de4c0dc41ddacfe81b196e5a82ee9d774f30e8afb6f3968150b7127fc66539d  ./docs/流程设计与消耗优化.md
 f021314c5f1676bec82c38649e75a6c1d53df96d626b8804385fe57dc351ff1a  ./docs/背景情况.md
 60e92cfb04a5b5528c8a109101ca6945cd0054289d888c3a1592a4a1553bc146  ./docs/验证记录.md
-a5a41f02fca3143cff7c08f639c5e30183e56c7767258f4e392cafda36af74c0  ./install.sh
+eac5c01b6f15aee0df7a3b1132a2d8efba9942347ef3887ba29518d171b832f0  ./install.sh
 87c56e825d18381396ef1ec7db11865af5725dca1b51355f42241f6f374c3bc5  ./prompts/README.md
 b0bff3ea5371af2f07e066dc49ebc9641ad3ca248f9caf34109e39d50c974c1a  ./prompts/使用说明.md
 e76d2a7003f6f26f621f89acc9e00cd1bddbfae12ee66d92a4ef6ad52e273f30  ./prompts/开始.md
@@ -17,7 +17,7 @@ e76d2a7003f6f26f621f89acc9e00cd1bddbfae12ee66d92a4ef6ad52e273f30  ./prompts/开�
 a4551a6f3a51408a94740994c547710667cbff4783ea6eb41af72a81c08771b2  ./prompts/破甲词.md
 dce978a554b00caca70d59f539d25c61fcc89681e02d7fec42948cd5c3c0a127  ./requirements.txt
 8661bd004fe0020b5c4c7fb2729d6128c8fac7915710184b0c79b12cf70d50e9  ./scripts/smoke_test.py
-30d33215a58964c7c2aa240e681af55648621f96341feadd65e959b6b42ed8d8  ./setup.sh
+4fb4fe07dea7ab3f8915f21e6d30cbc6a495d5aac6884be216a8875ee3538132  ./setup.sh
 9b7b15894ac8bc4323700dc9ab0c70d95d35626950038ab15ed6f198b5f6d54b  ./skill/phone-take-online-exam/SKILL.md
 97f074c1b86d0ae49e68ff3e9db03d47ca2a3f31362ee4a5c22629a8513ed4d5  ./skill/phone-take-online-exam/resources/exam_auto.py
 d725c809588f2e64ed498d69e058e18f12094b934eb4299d35ce1c21dd9698f1  ./skill/phone-take-online-exam/resources/ocr_match.py
@@ -27,4 +27,4 @@ e95dac03b652cd801f04251116e4c9405dbcdf46add9cd53458add488bd6e147  ./skill/phone-
 f9a0b464bd336a8c137133ad7f408e0416aa350e46f8f78c51cc4ce684964995  ./skill/phone-take-online-exam/resources/题库.json
 a1ea455c60df4cefff5961e04a314b55919b5216d034a5d92d335b1ec02e3a3b  ./skill/phone-take-online-exam/resources/题库.txt
 c31838159ef7c121ccedf93c8190bd332db442a69ea4c352d0d4b3d5507991de  ./vendor/README.md
-93fa1566e9997c81481f3683106ceb4c52b2748045ea79b3b989a446d3251b41  ./version.py
+771f8bedf2e67ec0e6269a0cb32329d0a043374c87fb7a51e53eeedccc93863a  ./version.py
