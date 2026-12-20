@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1] - 2026-12-20
+
+### Fixed
+
+- 修正 v1.1.0 误将安装时生成的 `tianrui-开考提示词.txt` 提交进仓库：`render_prompt` 不再写任意当前目录，只写 `$DSH_HOME` 与手机工作区（`/root/workspace`、`$HOME/workspace`）。
+- `.gitignore` 增加 `tianrui-开考提示词.txt` / `tianrui-使用说明.txt`，把生成物挡在版本库外。
+
 ## [1.1.0] - 2026-12-20
 
 ### Added

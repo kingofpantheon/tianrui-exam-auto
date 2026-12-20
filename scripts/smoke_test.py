@@ -38,7 +38,7 @@ def main():
         return 1
 
     ns = {}
-    exec((ROOT / 'version.py').read_text(encoding='utf-8'), ns)
+    exec((ROOT / 'version.py').read_text(encoding='utf-8-sig'), ns)
     version = ns.get('VERSION', '')
     if not version or version.count('.') != 2:
         print('bad version:', version)

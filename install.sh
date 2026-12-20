@@ -129,7 +129,8 @@ render_prompt() {
   [ -f "$tmpl" ] || { log "缺少 prompts/开始.md，跳过生成提示词"; return 0; }
   log "== 生成开考提示词 =="
   local targets=("$PROMPT_OUT")
-  for w in /root/workspace "$PWD"; do [ -d "$w" ] && targets+=("$w/tianrui-开考提示词.txt"); done
+  # 只写 DSH_HOME 与手机常见工作区，绝不写任意当前目录，避免污染安装包/git 工作区
+  for w in /root/workspace "$HOME/workspace"; do [ -d "$w" ] && targets+=("$w/tianrui-开考提示词.txt"); done
   for t in "${targets[@]}"; do
     sed "s#__EXAM_PY__#${EXAM_PY}#g" "$tmpl" > "$t"
   done
