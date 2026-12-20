@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.3] - 2026-12-20
+
+### Added
+
+- `install.sh` 在安装技能前检测同名旧技能：若已存在，先原样备份到 `~/.dsh/skills-disabled/phone-take-online-exam-<时间戳>/`，并把备份的 `SKILL.md` 中 `name` 改为 `phone-take-online-exam-disabled`，确保备份不会被 DSH 当作活动技能加载；随后再安装全新版本，避免新旧两份并存冲突。
+
 ## [1.1.2] - 2026-12-20
 
 ### Fixed

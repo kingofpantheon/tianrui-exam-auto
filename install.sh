@@ -76,6 +76,21 @@ install_deps() {
 
 install_skill() {
   log "== 安装技能 =="
+  # 若已存在同名技能（旧版/别处装的），先备份、改名、移出扫描目录，避免与新版本冲突、
+  # 也避免 DSH 同时加载两份。
+  if [ -d "$DEST" ]; then
+    local ts backup_dir backup
+    ts="$(date +%Y%m%d-%H%M%S)"
+    backup_dir="$DSH_HOME/skills-disabled"
+    backup="$backup_dir/${SKILL_NAME}-$ts"
+    mkdir -p "$backup_dir"
+    mv "$DEST" "$backup"
+    # 双保险：把备份里的 SKILL.md name 改掉，即使被扫描也不会以原名注册
+    if [ -f "$backup/SKILL.md" ]; then
+      sed -i "s/^name:.*/name: ${SKILL_NAME}-disabled/" "$backup/SKILL.md" 2>/dev/null || true
+    fi
+    log "检测到已有同名技能，已备份并禁用: $backup"
+  fi
   mkdir -p "$DEST"
   cp -a "$ROOT/skill/$SKILL_NAME/." "$DEST/"
   log "技能已安装: $DEST"
