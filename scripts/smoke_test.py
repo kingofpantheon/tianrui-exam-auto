@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository smoke test: file presence, bank integrity, JSON shape, Python syntax."""
+"""Repository smoke test: file presence, bank integrity, JSON shape, Python syntax, version."""
 import json
 import os
 import py_compile
@@ -13,6 +13,13 @@ RES = SKILL / 'resources'
 REQUIRED = [
     ROOT / 'README.md',
     ROOT / 'LICENSE',
+    ROOT / 'CHANGELOG.md',
+    ROOT / 'version.py',
+    ROOT / 'setup.sh',
+    ROOT / 'install.sh',
+    ROOT / 'vendor' / 'README.md',
+    ROOT / 'prompts' / '开始.md',
+    ROOT / 'prompts' / '使用说明.md',
     ROOT / 'prompts' / '新对话提示词.txt',
     ROOT / 'prompts' / '破甲词.md',
     SKILL / 'SKILL.md',
@@ -28,6 +35,13 @@ def main():
     missing = [str(p) for p in REQUIRED if not p.exists()]
     if missing:
         print('missing files:', missing)
+        return 1
+
+    ns = {}
+    exec((ROOT / 'version.py').read_text(encoding='utf-8'), ns)
+    version = ns.get('VERSION', '')
+    if not version or version.count('.') != 2:
+        print('bad version:', version)
         return 1
 
     bank = json.loads((RES / '题库.json').read_text(encoding='utf-8'))
@@ -57,7 +71,19 @@ def main():
     for py in (RES / 'exam_auto.py', RES / 'ocr_match.py'):
         py_compile.compile(str(py), doraise=True)
 
-    print(f'OK: bank={sum(counts.values())} (single={counts["single"]}, multi={counts["multi"]}, judge={counts["judge"]}), supplement={len(supp["items"])}')
+    # 安装器脚本基本语法：必须以 bash 脚本头开始且包含关键函数
+    inst = (ROOT / 'install.sh').read_text(encoding='utf-8')
+    for token in ('main()', 'install_skill', 'install_armor', 'install_guard', 'render_prompt', 'DSHGO-CONFIG-DONE'):
+        if token not in inst:
+            print('install.sh missing token:', token)
+            return 1
+    setup = (ROOT / 'setup.sh').read_text(encoding='utf-8')
+    for token in ('attachments/v1/files', 'install.sh'):
+        if token not in setup:
+            print('setup.sh missing token:', token)
+            return 1
+
+    print(f'OK v{version}: bank={sum(counts.values())} (single={counts["single"]}, multi={counts["multi"]}, judge={counts["judge"]}), supplement={len(supp["items"])}')
     return 0
 
 if __name__ == '__main__':

@@ -15,6 +15,8 @@
 - **错题集校正**：交卷后进入错题回顾，识别绿色正确答案；与题库不一致时更新题库、同步补充库并写改错日志。
 - **结果解析与状态核对**：确认 `0 未作答` 后交卷，读取成绩、合格状态、剩余次数，并进入历史成绩页。
 - **无个人数据**：仓库不含账号、手机号、姓名、bridge token、截图、会话日志或凭据。
+- **一键配置**：`setup.sh` 自动在对话附件里找到安装包并调用 `install.sh`，自动装依赖、装技能、落盘破甲。
+- **配置会话守卫**：安装用的对话会被标记，若在其中粘贴开考提示词，助手拒绝执行并说明该对话上下文较长会增加费用，同时重新返回提示词与使用说明，引导新建对话。
 
 ## 工作流程
 
@@ -41,8 +43,10 @@ tianrui-exam-auto/
 ├── README.md
 ├── LICENSE
 ├── CHANGELOG.md
+├── version.py
 ├── CONTRIBUTING.md
 ├── SECURITY.md
+├── setup.sh
 ├── install.sh
 ├── requirements.txt
 ├── docs/
@@ -52,9 +56,12 @@ tianrui-exam-auto/
 ├── prompts/
 │   ├── README.md
 │   ├── 新对话提示词.txt
+│   ├── 开始.md
+│   ├── 使用说明.md
 │   └── 破甲词.md
 ├── scripts/
 │   └── smoke_test.py
+├── vendor/            # 可选：离线依赖 deb / tessdata
 ├── skill/
 │   └── phone-take-online-exam/
 │       ├── SKILL.md
@@ -91,26 +98,35 @@ Python 依赖见 `requirements.txt`：
 python3 -m pip install -r requirements.txt
 ```
 
-## 安装 Skill
+## 安装（小白两步）
+
+**一步：把安装包 zip 发进对话。** 不需要解压、不需要找路径、不需要记任何命令。
+
+**二步：对助手说：“运行 setup.sh 安装”。** `setup.sh` 会自动找到刚发进来的 zip，解压并调用 `install.sh`，一次性完成：依赖、技能、破甲、生成开考提示词与使用说明。
+
+若助手不执行，可自己手动跑（在终端或工作目录执行）：
 
 ```bash
-./install.sh
-# 或手动复制：
-mkdir -p ~/.dsh/skills/phone-take-online-exam
-cp -a skill/phone-take-online-exam/. ~/.dsh/skills/phone-take-online-exam/
+bash setup.sh              # 自动在 对话附件/下载/工作区 里找最新的 zip
+bash setup.sh /路径/包.zip # 也可以手动指定
+bash install.sh            # 跳过 setup，直接从已解压目录安装
+bash install.sh --uninstall # 卸载
 ```
 
-安装后目标路径为：
+安装完成后会生成：
 
 ```text
-~/.dsh/skills/phone-take-online-exam/
-├── SKILL.md
-└── resources/
+~/.dsh/skills/phone-take-online-exam/        技能本体
+~/.dsh/AGENTS.md                             破甲段 + 配置会话守卫段（自动生效）
+~/.dsh/tianrui-开考提示词.txt                每场考试发送的提示词
+~/.dsh/tianrui-使用说明.txt                  使用说明
 ```
 
-## 使用
+离线或没有 apt 源的 proot：把需要的 `*.deb` 放进 `vendor/`，`install.sh` 会优先用离线包。
 
-新对话直接复制 [prompts/新对话提示词.txt](prompts/新对话提示词.txt)。核心命令：
+## 使用（每场考试都要新建对话）
+
+安装完成后，**每场考试新建一个对话**，把 `tianrui-开考提示词.txt` 的内容整段发过去。核心命令不变：
 
 ```bash
 # 1. 第一遍：Q1–39 统一选 A，Q40 留空；本地 OCR 与题库匹配
@@ -137,6 +153,8 @@ python3 ~/.dsh/skills/phone-take-online-exam/resources/exam_auto.py \
 | `fill_plan.json` | 自动命中答案、选项坐标与待复核题号 |
 | `review.json` | 仅低置信度题，供模型复核 |
 | `batch.txt` | `题号 -> 题库ID 答案 状态` 极简清单 |
+
+**注意：** 不要在刚用于安装的那个配置对话里发开考提示词。安装对话会被标记（`[DSHGO-CONFIG-DONE]`），助手在该对话里收到开考提示词时会**拒绝执行**，说明该对话上下文已较长、在此执行会增加费用，并重新返回提示词与使用说明，引导你**新建对话**再发。
 
 ## 题库与复核补充
 

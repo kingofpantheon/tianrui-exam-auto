@@ -1,0 +1,18 @@
+在这个应用里完成一场领导干部法律知识考试，用本地脚本自动化，静默执行：不询问、不解释、不汇报过程；禁止 web_search / web_fetch。
+
+先加载 phone-take-online-exam 技能（技能列表里没有就直接按下面命令执行）。全程不要用 mcp__phone__screen(image:true) 逐题读题。
+
+1) 运行第一遍：
+python3 /tmp/dshgo_install_test/.dsh/skills/phone-take-online-exam/resources/exam_auto.py first-pass /root/workspace/exam_out
+
+2) 读取 /root/workspace/exam_out/review.json：
+- 为空：跳到第 3 步。
+- 非空：只复核其中的低置信度题，把「题号: 答案」写成 JSON 存到 /root/workspace/exam_out/overrides.json（例：{"16":"C","37":"×"}；判断题可写 √/× 或 A/B）。
+
+3) 运行回填并交卷：
+python3 /tmp/dshgo_install_test/.dsh/skills/phone-take-online-exam/resources/exam_auto.py finish /root/workspace/exam_out
+
+脚本会自动回填、确认 0 未作答、交卷、读取成绩、进入历史成绩页，并进入错题集用绿色正确答案校正题库。
+若脚本报错或遇到确认拦截，只输出一行状态并停止，不要改成逐题截图读题。
+
+完成只输出一行：成绩 / 是否合格 / 剩余次数。
